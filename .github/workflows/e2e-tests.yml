@@ -71,6 +71,8 @@ jobs:
           ram-size: 2048M
           disable-animations: true
           disable-spellchecker: true
+          pre-emulator-launch-script: adb start-server
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics
           script: |
             adb -s "$ANDROID_SERIAL" install "$RUNNER_TEMP/demo.apk"
             EMULATOR_ID="$ANDROID_SERIAL" pwsh -NoProfile -File ./run-test.ps1 -Device emulator -Flow "$FLOW"
