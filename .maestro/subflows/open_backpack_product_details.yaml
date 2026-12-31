@@ -1,0 +1,26 @@
+# Select the backpack by title and verify its price and initial quantity.
+appId: com.saucelabs.mydemoapp.android
+name: Open the Sauce Labs Backpack and verify its price and starting quantity
+---
+- runFlow: restart_catalog.yaml
+- tapOn:
+    id: "productIV"
+    childOf:
+      containsChild:
+        id: "titleTV"
+        text: "Sauce Labs Backpack"
+    label: "Open the Sauce Labs Backpack"
+- assertVisible:
+    id: "productTV"
+    text: "Sauce Labs Backpack"
+- scrollUntilVisible:
+    element:
+      id: "productHeightLightsTV"
+      text: "Product Highlights"
+    direction: DOWN
+- assertVisible:
+    id: "priceTV"
+    text: '\$\s*29\.99'
+- assertVisible:
+    id: "noTV"
+    text: "1"

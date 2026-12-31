@@ -1,0 +1,27 @@
+# Tap the fourth star and dismiss the review confirmation without changing the order.
+appId: com.saucelabs.mydemoapp.android
+name: Rate the backpack and return to product details after review confirmation
+tags: [product-rating]
+---
+- runFlow: ../subflows/open_backpack_product_details.yaml
+- tapOn:
+    id: "start4IV"
+    label: "Tap the fourth rating star"
+- assertVisible: "Thank you for submitting your review!"
+- assertVisible:
+    id: "closeBt"
+    text: "Continue"
+- takeScreenshot: review_confirmation
+- tapOn:
+    id: "closeBt"
+    text: "Continue"
+- assertNotVisible: "Thank you for submitting your review!"
+- assertVisible:
+    id: "productHeightLightsTV"
+    text: "Product Highlights"
+- assertVisible:
+    id: "noTV"
+    text: "1"
+- assertVisible:
+    id: "cartBt"
+    text: "Add to cart"

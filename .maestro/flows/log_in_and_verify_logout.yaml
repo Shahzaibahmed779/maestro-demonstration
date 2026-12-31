@@ -1,0 +1,63 @@
+# Use the app's demo account and verify the menu changes after login and logout.
+appId: com.saucelabs.mydemoapp.android
+name: Log in with the demo user and verify logout
+tags: [login-logout]
+---
+- runFlow: ../subflows/restart_catalog.yaml
+- tapOn:
+    id: "menuIV"
+- tapOn:
+    id: "itemTV"
+    text: "Log In"
+- assertVisible:
+    id: "loginTV"
+    text: "Login"
+- scrollUntilVisible:
+    element:
+      id: "username1TV"
+      text: 'bod@example\.com'
+    direction: DOWN
+- tapOn:
+    id: "username1TV"
+    text: 'bod@example\.com'
+    label: "Fill in the built-in demo credentials"
+- assertVisible:
+    id: "nameET"
+    text: 'bod@example\.com'
+- tapOn:
+    id: "loginBtn"
+- assertVisible:
+    id: "productTV"
+    text: "Products"
+- tapOn:
+    id: "menuIV"
+- assertVisible:
+    id: "itemTV"
+    text: "Log Out"
+- takeScreenshot: logged_in_menu
+
+- tapOn:
+    id: "itemTV"
+    text: "Log Out"
+- assertVisible:
+    id: "message"
+    text: "Are you sure you want to logout"
+- tapOn:
+    id: "button1"
+    text: "(?i)logout"
+    label: "Confirm logout"
+- assertVisible:
+    id: "loginTV"
+    text: "Login"
+- tapOn:
+    id: "menuIV"
+- assertVisible:
+    id: "itemTV"
+    text: "Log In"
+- assertNotVisible:
+    id: "itemTV"
+    text: "Log Out"
+- takeScreenshot: logged_out_menu
+- tapOn:
+    id: "itemTV"
+    text: "Catalog"

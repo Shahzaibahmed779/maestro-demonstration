@@ -1,0 +1,39 @@
+# Load Selenium in the in-app WebView and return to the catalog through the menu.
+appId: com.saucelabs.mydemoapp.android
+name: Load Selenium in WebView and return to the product catalog
+tags: [webview]
+---
+- runFlow: ../subflows/restart_catalog.yaml
+- tapOn:
+    id: "menuIV"
+- tapOn:
+    id: "itemTV"
+    text: "WebView"
+- tapOn:
+    id: "urlET"
+- inputText: "https://www.selenium.dev"
+- hideKeyboard
+- tapOn:
+    id: "goBtn"
+- extendedWaitUntil:
+    visible:
+      text: 'Automate any browser, from any language\.'
+    timeout: 30000
+- assertVisible: "W3C WebDriver standard"
+- takeScreenshot: selenium_webview
+
+- tapOn:
+    id: "menuIV"
+- tapOn:
+    id: "itemTV"
+    text: "Catalog"
+- assertVisible:
+    id: "productTV"
+    text: "Products"
+- assertVisible:
+    id: "titleTV"
+    text: "Sauce Labs Backpack"
+- assertVisible:
+    id: "priceTV"
+    text: '\$\s*29\.99'
+- takeScreenshot: catalog_after_webview

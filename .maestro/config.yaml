@@ -1,0 +1,10 @@
+flows:
+  - "flows/*"
+
+# Keep the presentation order consistent. Each flow can also run on its own.
+executionOrder:
+  flowsOrder:
+    - check_quantity_limits_and_cart_total
+    - log_in_and_verify_logout
+    - rate_backpack_and_verify_review_confirmation
+    - verify_webview_and_return_to_catalog

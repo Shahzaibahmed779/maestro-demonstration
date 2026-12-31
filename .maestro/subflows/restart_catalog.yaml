@@ -1,0 +1,14 @@
+# Restart without deleting app data. This resets the demo's cart and sort order.
+appId: com.saucelabs.mydemoapp.android
+name: Restart the catalog and verify the cart badge is gone
+---
+- launchApp:
+    permissions:
+      all: deny
+- assertVisible:
+    id: "productTV"
+    text: "Products"
+- assertVisible:
+    id: "productRV"
+- assertNotVisible:
+    id: "cartTV"

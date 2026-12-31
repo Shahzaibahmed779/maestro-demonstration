@@ -1,0 +1,64 @@
+# Check the zero-quantity limit, then reduce two backpacks to one in the cart.
+appId: com.saucelabs.mydemoapp.android
+name: Verify the quantity limit and recalculate the cart total
+tags: [cart-total]
+onFlowComplete:
+  - runFlow: ../subflows/restart_catalog.yaml
+---
+- runFlow: ../subflows/open_backpack_product_details.yaml
+- tapOn:
+    id: "minusIV"
+- assertVisible:
+    id: "noTV"
+    text: "0"
+- assertVisible:
+    id: "cartBt"
+    enabled: false
+- takeScreenshot: zero_quantity
+- tapOn:
+    id: "plusIV"
+- assertVisible:
+    id: "noTV"
+    text: "1"
+- assertVisible:
+    id: "cartBt"
+    enabled: true
+
+- tapOn:
+    id: "plusIV"
+- assertVisible:
+    id: "noTV"
+    text: "2"
+- tapOn:
+    id: "cartBt"
+- tapOn:
+    id: "cartRL"
+- assertVisible:
+    id: "productTV"
+    text: "My Cart"
+- assertVisible:
+    id: "titleTV"
+    text: "Sauce Labs Backpack"
+- assertVisible:
+    id: "cartTV"
+    text: "2"
+- assertVisible:
+    id: "noTV"
+    text: "2"
+- assertVisible:
+    id: "totalPriceTV"
+    text: '\$\s*59\.98'
+- takeScreenshot: two_backpacks
+
+- tapOn:
+    id: "minusIV"
+- assertVisible:
+    id: "noTV"
+    text: "1"
+- assertVisible:
+    id: "cartTV"
+    text: "1"
+- assertVisible:
+    id: "totalPriceTV"
+    text: '\$\s*29\.99'
+- takeScreenshot: one_backpack
