@@ -1,0 +1,7 @@
+{
+  "name": "maestro-demonstration",
+  "private": true,
+  "devDependencies": {
+    "allure-commandline": "2.43.0"
+  }
+}
