@@ -2,6 +2,9 @@
 
 This demo includes [4 Maestro flows](.maestro/flows/) for Sauce Labs My Demo App.
 
+- **GitHub Actions** — [Run the tests on GitHub](#run-on-github-actions) without installing anything locally.
+- **Windows** — On the repository page, select **Code > Download ZIP**, extract the ZIP and open PowerShell in the folder containing `run-test.ps1`.
+
 ## Install the tools on Windows
 
 1. **Java 21** — Run the [Temurin JDK 21 installer](https://adoptium.net/temurin/releases/?os=windows&package=jdk&version=21) (`.msi`). Select both `JAVA_HOME` and `Add to PATH`.
@@ -48,7 +51,7 @@ adb -s $serial install $apk
 
 ## Configure and run the tests
 
-From the project folder, run `Copy-Item .env.example .env` if `.env` is missing. In `.env`, set `EMULATOR_ID` (for example, `EMULATOR_ID=emulator-5554`) or `PHONE_ID` to your device serial. If `maestro` is not recognized, set `MAESTRO_PATH` to the full path of `maestro.bat`.
+From the project folder, run `Copy-Item .env.example .env` if `.env` is missing. In `.env`, set `EMULATOR_ID` (for example, `EMULATOR_ID=emulator-5554`) or `PHONE_ID` to your device serial.
 
 The WebView test needs internet access to load https://www.selenium.dev. Login uses the demo account built into the app.
 
@@ -78,4 +81,4 @@ The runner automatically generates both reports for a single test or the full su
 - Open `report.html` and select **Open detailed report** for the steps, timings and any failure screenshots. Keep the `details/` folder beside the summary when sharing it.
 - Open `allure-report/index.html` for the Allure dashboard. This file can be shared on its own.
 
-The runner also keeps the original `maestro.html` and raw `allure-results/` for troubleshooting.
+For local troubleshooting, open `maestro.html` or inspect the raw results in `allure-results/`. The GitHub Actions ZIP excludes both.
