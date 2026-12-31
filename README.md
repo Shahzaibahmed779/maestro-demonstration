@@ -76,9 +76,9 @@ To run one test, use `-Device` to select the emulator or phone and `-Flow` to sp
 
 ## View the reports
 
-The runner automatically generates both reports for a single test or the full suite and prints their paths under `artifacts/runs/<device>-<timestamp>/`.
+Both reports are generated automatically after each test run under `artifacts/runs/<device>-<timestamp>/`.
 
-- Open `report.html` and select **Open detailed report** for the steps, timings and any failure screenshots. Keep the `details/` folder beside the summary when sharing it.
-- Open `allure-report/index.html` for the Allure dashboard. This file can be shared on its own.
+Open either report in your browser.
 
-For local troubleshooting, open `maestro.html` or inspect the raw results in `allure-results/`. The GitHub Actions ZIP excludes both.
+- **HTML report** — `report.html`
+- **Allure report** — `allure-report/index.html`
